@@ -12,7 +12,7 @@ Version](https://img.shields.io/pypi/pyversions/ome-types-widget.svg)](https://p
 ## A Qt widget that can show OME metadata using ome-types-widget
 
 This widget was originally part of the [`ome-types`](https://github.com/imaging-formats/ome-types) package.
-It can be used as a napari plugin or as astand-alone Qt widget.
+It can be used as a napari plugin or as a stand-alone Qt widget.
 
 ## Installation
 
@@ -21,6 +21,10 @@ It can be used as a napari plugin or as astand-alone Qt widget.
 >
 > This package **does not** depend on _any specific Qt backend_, but _a backend_ **is required**.
 > We recommend using `PyQt6`, but `PyQt5` or `PySide6` should also work.
+
+### using napari plugin manager
+
+You can install this widget as a napari plugin using the napari plugin manager (`Plugins` menu).
 
 ### from PyPI
 
