@@ -116,6 +116,7 @@ minversion = "7.0"
 testpaths = ["tests"]
 filterwarnings = [
     "error",
+    "ignore:`json_encoders` is deprecated", # napari, on import of its pytest plugin
     "ignore:Failing to pass a value to the 'type_params' parameter",
     "ignore:Failed to retrieve OME XML:RuntimeWarning",
 ]
