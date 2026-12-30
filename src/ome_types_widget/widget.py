@@ -142,7 +142,7 @@ class OMETree(QTreeWidget):
         data = _ome.model_dump(exclude_unset=True)
         self._fill_item(data)
 
-    def _fill_item(self, obj: Any, item: QTreeWidgetItem = None) -> None:
+    def _fill_item(self, obj: Any, item: QTreeWidgetItem | None = None) -> None:
         if item is None:
             self.clear()
             item = self.invisibleRootItem()

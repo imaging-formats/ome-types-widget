@@ -21,3 +21,12 @@ repos:
       - id: ruff-check
         args: [--fix, --unsafe-fixes]
       - id: ruff-format
+
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v2.4.0
+    hooks:
+      - id: mypy
+        exclude: ^tests
+        # Qt is left out on purpose: the widget does not pass against PyQt6's stubs
+        additional_dependencies:
+          - ome-types>=0.5.0
