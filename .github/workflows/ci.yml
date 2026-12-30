@@ -62,17 +62,15 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Install Windows OpenGL
-        uses: pyvista/setup-headless-display-action@5bc8de3bc71fcda7a96439571287a554901541a0 # v4.3
-        with:
-          qt: true
-          wm: herbstluftwm
+      - uses: tlambert03/setup-qt-libs@19e4ef2d781d81f5f067182e228b54ec90d23b76 # v1.8
 
       - name: Install Dependencies
         run: uv sync --no-dev --group test
 
       - name: 🧪 Run Tests
-        run: uv run --no-sync pytest -v --cov --cov-report=xml
+        uses: aganders3/headless-gui@f85dd6316993505dfc5f21839d520ae440c84816 # v2.2
+        with:
+          run: uv run --no-sync pytest -v --cov --cov-report=xml
 
   build-and-inspect-package:
     name: Build & inspect package
