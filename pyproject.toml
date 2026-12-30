@@ -1,6 +1,6 @@
 # https://peps.python.org/pep-0517/
 [build-system]
-requires = ["hatchling", "hatch-vcs"]
+requires = ["hatchling>=1.27", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 # https://hatch.pypa.io/latest/config/metadata/
@@ -13,29 +13,29 @@ name = "ome-types-widget"
 description = "A Qt widget that can show OME metadata using ome-types"
 keywords = ["ome", "ome-model", "microscopy", "metadata", "widget"]
 readme = "README.md"
-requires-python = ">=3.9"
-license = { text = "MIT" }
+requires-python = ">=3.11"
+# https://peps.python.org/pep-0639/
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Talley Lambert", email = "talley.lambert@gmail.com" }]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
   "Intended Audience :: Science/Research",
-  "License :: OSI Approved :: MIT License",
   "Natural Language :: English",
   "Operating System :: OS Independent",
   "Programming Language :: Python",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.9",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Framework :: napari",
 ]
 dynamic = ["version"]
 dependencies = [
   "qtpy >=2.4.0",
-  "ome-types",
+  "ome-types >=0.5.0",
 ]
 
 [project.urls]
@@ -47,27 +47,20 @@ ome-types-widget = "ome_types_widget:napari.yaml"
 
 # https://peps.python.org/pep-0735/
 [dependency-groups]
-test = [
-  "pytest-qt >=4.4.0",
-  "napari[pyqt6]>=0.5.0",
-  "pytest-cov >=4.0.0",
-  "pytest >=7.0.0",
-]
+# no Qt backend or napari, so each backend can be tested on its own
+test-qt = ["pytest >=9.0", "pytest-cov >=4.0.0", "pytest-qt >=4.4.0"]
+test = [{ include-group = "test-qt" }, "napari[pyqt6] >=0.5.0"]
 dev = [
   { include-group = "test" },
   "ruff>=0.11.5",
   "prek>=0.2.19",
-  "pyright>=1.1.408",
 ]
 
-[tool.uv.sources]
-ome-types-widget = { workspace = true }
 
 # https://docs.astral.sh/ruff
 [tool.ruff]
 line-length = 88
-target-version = "py310"
-src = ["src"]
+src = ["src", "tests"]
 exclude = ["typings"]
 fix = true
 unsafe-fixes = true
@@ -79,20 +72,29 @@ select = [
     "E",    # style errors
     "W",    # style warnings
     "F",    # flakes
+    "D",    # pydocstyle
     "D417", # Missing argument descriptions in Docstrings
     "I",    # isort
     "UP",   # pyupgrade
+    "S",    # bandit
     "C4",   # flake8-comprehensions
     "B",    # flake8-bugbear
     "A001", # flake8-builtins
     "RUF",  # ruff-specific rules
+    "SIM105", # contextlib.suppress
     "TC",   # flake8-type-checking
     "TID",  # flake8-tidy-imports
 ]
 ignore = [
+    "D100", # Missing docstring in public module
+    "D104", # Missing docstring in public package
     "D401", # First line should be in imperative mood (remove to opt in)
+    "D404", # First word should not be 'This'
     "E731", # Do not assign a lambda expression, use a def
 ]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all" # Disallow all relative imports.
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*.py" = ["D", "S"]
@@ -102,20 +104,25 @@ ignore = [
 docstring-code-format = true
 skip-magic-trailing-comma = false # default is false
 
-[tool.pyright]
-include = ["src", "tests"]
-pythonVersion = "3.10"
-enableExperimentalFeatures = true
-verboseOutput = true
-venv = ".venv"
-reportMissingModuleSource = "none"
+# https://mypy.readthedocs.io/en/stable/config_file.html
+[tool.mypy]
+files = "src/**/*.py"
+follow_imports = "silent"
+strict_optional = true
+warn_redundant_casts = true
+disallow_any_generics = false
+no_implicit_reexport = true
+ignore_missing_imports = true
+disallow_untyped_defs = true
 
-# https://docs.pytest.org/
-[tool.pytest.ini_options]
-minversion = "7.0"
+# https://docs.pytest.org/en/stable/reference/customize.html#pyproject-toml
+[tool.pytest]
+minversion = "9.0"
 testpaths = ["tests"]
+addopts = ["--color=yes"]
 filterwarnings = [
     "error",
+    "ignore:`json_encoders` is deprecated", # napari, on import of its pytest plugin
     "ignore:Failing to pass a value to the 'type_params' parameter",
     "ignore:Failed to retrieve OME XML:RuntimeWarning",
 ]
@@ -134,7 +141,7 @@ exclude_lines = [
 ]
 
 [tool.coverage.run]
-source = ["ome_types"]
+source = ["ome_types_widget"]
 
 [tool.check-manifest]
 ignore = [".pre-commit-config.yaml", ".ruff_cache/**/*", "tests/**/*"]
