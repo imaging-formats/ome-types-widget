@@ -81,7 +81,26 @@ jobs:
       - name: 🧪 Run Tests
         uses: aganders3/headless-gui@f85dd6316993505dfc5f21839d520ae440c84816 # v2.2
         with:
-          run: uv run --no-sync pytest -v --cov --cov-report=xml
+          run: uv run --no-sync coverage run -p -m pytest -v
+
+      - name: Upload coverage
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: covreport-${{ matrix.platform }}-py${{ matrix.python-version }}-${{ matrix.resolution }}
+          path: ./.coverage*
+          include-hidden-files: true
+
+  upload_coverage:
+    if: always()
+    needs: [test]
+    permissions:
+      contents: read
+    uses: pyapp-kit/workflows/.github/workflows/upload-coverage.yml@e8c6426f4456565eb4b35f39e3aad2c2b1ece3f3 # v2.2
+    with:
+      # can be removed once this repo has a CODECOV_TOKEN
+      fail-on-coverage-error: false
+    secrets:
+      codecov_token: ${{ secrets.CODECOV_TOKEN }}
 
   test-backends:
     name: test-backends (${{ matrix.backend }})
