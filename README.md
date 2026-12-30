@@ -17,7 +17,7 @@ It can be used as a napari plugin or as a stand-alone Qt widget.
 ## Installation
 
 > [!IMPORTANT]
-> **A Qt backend is required**  
+> **A Qt backend is required**
 >
 > This package **does not** depend on _any specific Qt backend_, but _a backend_ **is required**.
 > We recommend using `PyQt6`, but `PyQt5` or `PySide6` should also work.
