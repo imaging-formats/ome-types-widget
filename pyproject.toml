@@ -34,7 +34,7 @@ classifiers = [
 dynamic = ["version"]
 dependencies = [
   "qtpy >=2.4.0",
-  "ome-types",
+  "ome-types >=0.5.0",
 ]
 
 [project.urls]
