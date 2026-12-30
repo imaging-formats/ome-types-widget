@@ -23,6 +23,10 @@ repos:
     hooks:
       - id: actionlint
 
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: v1.31.1
+    hooks:
+      - id: zizmor
   - repo: https://github.com/adhtruong/mirrors-typos
     rev: v1.51.1
     hooks:
