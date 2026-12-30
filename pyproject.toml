@@ -47,12 +47,9 @@ ome-types-widget = "ome_types_widget:napari.yaml"
 
 # https://peps.python.org/pep-0735/
 [dependency-groups]
-test = [
-  "pytest-qt >=4.4.0",
-  "napari[pyqt6]>=0.5.0",
-  "pytest-cov >=4.0.0",
-  "pytest >=7.0.0",
-]
+# no Qt backend or napari, so each backend can be tested on its own
+test-qt = ["pytest >=9.0", "pytest-cov >=4.0.0", "pytest-qt >=4.4.0"]
+test = [{ include-group = "test-qt" }, "napari[pyqt6] >=0.5.0"]
 dev = [
   { include-group = "test" },
   "ruff>=0.11.5",
@@ -116,10 +113,11 @@ verboseOutput = true
 venv = ".venv"
 reportMissingModuleSource = "none"
 
-# https://docs.pytest.org/
-[tool.pytest.ini_options]
-minversion = "7.0"
+# https://docs.pytest.org/en/stable/reference/customize.html#pyproject-toml
+[tool.pytest]
+minversion = "9.0"
 testpaths = ["tests"]
+addopts = ["--color=yes"]
 filterwarnings = [
     "error",
     "ignore:`json_encoders` is deprecated", # napari, on import of its pytest plugin
