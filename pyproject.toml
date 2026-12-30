@@ -1,6 +1,6 @@
 # https://peps.python.org/pep-0517/
 [build-system]
-requires = ["hatchling", "hatch-vcs"]
+requires = ["hatchling>=1.27", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 # https://hatch.pypa.io/latest/config/metadata/
@@ -14,13 +14,14 @@ description = "A Qt widget that can show OME metadata using ome-types"
 keywords = ["ome", "ome-model", "microscopy", "metadata", "widget"]
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+# https://peps.python.org/pep-0639/
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Talley Lambert", email = "talley.lambert@gmail.com" }]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
   "Intended Audience :: Science/Research",
-  "License :: OSI Approved :: MIT License",
   "Natural Language :: English",
   "Operating System :: OS Independent",
   "Programming Language :: Python",
