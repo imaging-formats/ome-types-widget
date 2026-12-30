@@ -77,20 +77,29 @@ select = [
     "E",    # style errors
     "W",    # style warnings
     "F",    # flakes
+    "D",    # pydocstyle
     "D417", # Missing argument descriptions in Docstrings
     "I",    # isort
     "UP",   # pyupgrade
+    "S",    # bandit
     "C4",   # flake8-comprehensions
     "B",    # flake8-bugbear
     "A001", # flake8-builtins
     "RUF",  # ruff-specific rules
+    "SIM105", # contextlib.suppress
     "TC",   # flake8-type-checking
     "TID",  # flake8-tidy-imports
 ]
 ignore = [
+    "D100", # Missing docstring in public module
+    "D104", # Missing docstring in public package
     "D401", # First line should be in imperative mood (remove to opt in)
+    "D404", # First word should not be 'This'
     "E731", # Do not assign a lambda expression, use a def
 ]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all" # Disallow all relative imports.
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*.py" = ["D", "S"]
